@@ -13,6 +13,16 @@ BarWidget {
   implicitWidth: icon.implicitWidth
   implicitHeight: icon.implicitHeight
   property bool opened: false
+  FileView {
+    id: keyboardMode
+    path: Quickshell.env("HOME") + "/.local/state/omarchy/macmode"
+    printErrors: false
+    watchChanges: true
+    onFileChanged: reload()
+  }
+  readonly property bool mac: keyboardMode.text().trim() === "mac"
+  readonly property string superKey: mac ? "⌘ Super" : "Super"
+  readonly property string altKey: mac ? "⌥ Alt" : "Alt"
   property string currentMode: ""
   readonly property bool zen: saved.end > 0
   function focusAction(action) {
@@ -105,11 +115,14 @@ BarWidget {
         width: (line.width * 0.68 - 4 * line.spacing) / 4
         text: modelData
         tooltipText: {
-          if (line.operation === "focus" && saved.vimKeys)
-            return "Super + " + modelData + "  /  Super + Shift + " + "HJKL"[index]
+          if (line.operation === "focus") {
+            const vim = root.superKey + " + Shift + " + "HJKL"[index]
+            if (root.mac && (index === 0 || index === 3)) return saved.vimKeys ? vim : ""
+            if (saved.vimKeys) return root.superKey + " + " + modelData + "  /  " + vim
+          }
           const shift = line.operation === "swap" || (line.operation === "resize" && index >= 2)
           const key = line.operation === "resize" ? ["−", "=", "−", "="][index] : modelData
-          return (shift ? "Super + Shift + " : "Super + ") + key
+          return root.superKey + (shift ? " + Shift + " : " + ") + key
         }
         onClicked: {
           if (line.operation === "resize") {
@@ -163,7 +176,7 @@ BarWidget {
           Key {
             required property string modelData
             width: (modes.width - 2 * modes.spacing) / 3
-            tooltipText: strings.t("cycle") + " · Super + L / Super + Alt + L"
+            tooltipText: strings.t("cycle") + " · " + root.superKey + " + L / " + root.superKey + " + " + root.altKey + " + L"
             selected: root.currentMode === modelData
             text: strings.t(modelData)
             onClicked: {
@@ -186,7 +199,7 @@ BarWidget {
       Key {
         width: parent.width
         iconText: "󱂬"
-        tooltipText: "Super + T"
+        tooltipText: root.superKey + " + T"
         text: strings.t("toggle")
         onClicked: root.dispatch('hl.dsp.window.float({ action = "toggle" })')
       }
@@ -214,7 +227,7 @@ BarWidget {
         iconText: "󰔛"
         selected: root.zen
         text: strings.t(root.zen ? "end" : "zen")
-        tooltipText: strings.t("hint") + "\n" + strings.t("quiet") + " · Super + Ctrl + Alt + ,"
+        tooltipText: strings.t("hint") + "\n" + strings.t("quiet") + " · " + root.superKey + " + Ctrl + " + root.altKey + " + ,"
         onClicked: {
           root.close()
           root.focusAction(root.zen ? "stop" : "start")
