@@ -40,6 +40,7 @@ BarWidget {
       id: saved
       property real end: 0
       property int level: 15
+      property int completed: 0
       property bool hover: false
       property bool vimKeys: false
     }
@@ -209,6 +210,15 @@ BarWidget {
           root.close()
           root.focusAction(root.zen ? "stop" : "start")
         }
+      }
+      Text {
+        width: parent.width
+        textFormat: Text.PlainText
+        horizontalAlignment: Text.AlignHCenter
+        color: Commons.Color.popups.text
+        font.family: Style.font.family
+        font.pixelSize: Style.font.body
+        text: strings.t("completed").arg(Commons.I18n.formatNumber(saved.completed))
       }
     }
   }

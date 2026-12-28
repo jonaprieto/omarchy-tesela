@@ -66,6 +66,17 @@ def has_focus_keys():
                    for b in binds) for key, direction in zip("HJKL", ("left", "below", "above", "right")))
 
 
+def completed(data, end):
+    if time.time() * 1000 < end:
+        return False
+    if data.get("endsAt") == end:
+        return True
+    # Timer clears its file on both finish and stop. Reject a stop that
+    # happened just before the deadline, even if the watcher woke later.
+    return (all(data.get(k) == 0 for k in ("endsAt", "totalMs", "pausedMs"))
+            and timer.stat().st_mtime_ns >= end * 1_000_000)
+
+
 def update(action):
     state = read(status, {})
     hover = state.get("hover", False)
@@ -75,6 +86,8 @@ def update(action):
     level = read(prefs, 15)
     if type(level) is not int or level not in levels:
         level = 15
+    history = prefs.with_name("tesela-zen.json")
+    stats = read(history, {"count": 0})
     data = read(timer, {})
     if action in map(str, levels):
         level = int(action)
@@ -91,7 +104,7 @@ def update(action):
         duration = 25 * 60000
         end = int(time.time() * 1000) + duration
         state = dict(end=end, prior=prior, level=level)
-        write(status, dict(state, hover=hover, vimKeys=keys))
+        write(status, dict(state, hover=hover, vimKeys=keys, completed=stats["count"]))
         try:
             dim(65)
             if prior == "off":
@@ -103,6 +116,10 @@ def update(action):
         return "watch"
     end = state.get("end")
     if end and (action == "stop" or data.get("endsAt") != end or time.time()*1000 >= end):
+        # Record the deadline with the total so a cleanup retry is idempotent.
+        if action != "stop" and stats.get("lastEnd") != end and completed(data, end):
+            stats = {"count": stats["count"] + 1, "lastEnd": end}
+            write(history, stats)
         if state["prior"] == "off":
             silence("off")
         if action == "stop" and data.get("endsAt") == end:
@@ -110,7 +127,8 @@ def update(action):
         state = {}
     if action != "tick" or (end and not state):
         dim(65 if state.get("end") else level)
-        write(status, {"end": 0, **state, "level": level, "hover": hover, "vimKeys": keys})
+        write(status, {"end": 0, **state, "level": level, "hover": hover, "vimKeys": keys,
+                       "completed": stats["count"]})
     return "active" if state.get("end") else "idle"
 
 

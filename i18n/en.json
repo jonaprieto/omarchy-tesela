@@ -17,5 +17,6 @@
   "cycle": "Cycle layout",
   "quiet": "Silence notifications",
   "hint": "Zen ends when Timer pauses or stops",
-  "hover": "Focus follows mouse"
+  "hover": "Focus follows mouse",
+  "completed": "Zen sessions completed · %1"
 }

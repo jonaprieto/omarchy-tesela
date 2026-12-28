@@ -38,3 +38,7 @@ For optional directional focus with Super + Shift + H/J/K/L (left/down/up/right)
 ## Tests
 
 Run `python3 -B -m unittest` in a desktop session or set XDG_RUNTIME_DIR to a temporary directory for the test process.
+
+## Zen
+
+The Zen total counts full sessions since tracking was installed. Pausing, stopping early or replacing the timer ends the session without credit. The total and last completed deadline are saved locally in `~/.config/omarchy/tesela-zen.json`.

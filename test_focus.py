@@ -27,7 +27,7 @@ class ZenTest(unittest.TestCase):
                         focus.write(focus.timer, data)
                         with patch("time.time", return_value=1e11 if event=="expire" else 1):
                             self.assertEqual(focus.update("stop" if event=="stop" else "tick"), "idle")
-                        self.assertEqual(focus.read(focus.status, {}), {"level":30,"end":0,"hover":False,"vimKeys":False})
+                        self.assertEqual(focus.read(focus.status, {}), {"level":30,"end":0,"hover":False,"vimKeys":False,"completed":int(event=="expire")})
                         self.assertEqual([c.args[-1] for c in run.call_args_list if "setDnd" in c.args],
                                          [] if prior=="on" else ["on","off"])
                         if event in ("pause","replace"):
@@ -52,3 +52,21 @@ class ZenTest(unittest.TestCase):
                     config = run.call_args_list[0].args[-1]
                     self.assertIn("follow_mouse = " + str(int(expected)), config)
                     self.assertIn("float_switch_override_focus = " + str(int(expected)), config)
+
+    def test_cleared_timer_and_retries(self):
+        import os
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            with patch.multiple(focus, timer=root/"timer", status=root/"status",
+                                prefs=root/"prefs"), patch.object(focus, "run"):
+                for end, offset, expected in [(10000, 1, 1), (20000, -1, 1), (30000, 0, 2)]:
+                    focus.write(focus.timer, dict(endsAt=0, pausedMs=0, totalMs=0))
+                    stamp = (end + offset) * 1000000
+                    os.utime(focus.timer, ns=(stamp, stamp))
+                    for _ in range(2):
+                        focus.write(focus.status, dict(end=end, prior="on"))
+                        focus.update("tick")
+                        self.assertEqual(focus.read(focus.status, {})["completed"], expected)
+                focus.status.unlink()
+                focus.update("15")
+                self.assertEqual(focus.read(focus.status, {})["completed"], 2)

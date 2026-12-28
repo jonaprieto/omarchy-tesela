@@ -17,5 +17,6 @@
   "cycle": "Cambiar diseño",
   "quiet": "Silenciar notificaciones",
   "hint": "Zen termina al pausar o detener el temporizador",
-  "hover": "El foco sigue al puntero"
+  "hover": "El foco sigue al puntero",
+  "completed": "Sesiones Zen completadas · %1"
 }
