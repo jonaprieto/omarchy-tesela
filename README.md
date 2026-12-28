@@ -1,6 +1,20 @@
-# Tesela
+# Omarchy Tesela
 
-An Omarchy bar widget for workspace layouts, directional focus, swapping and resizing windows, dimming inactive windows and running 25-minute Zen sessions. Zen requires an enabled `jonaprieto.timer` with the 0.3 runtime format.
+[![Version](https://badgen.net/github/tag/jonaprieto/omarchy-tesela?label=version)](https://github.com/jonaprieto/omarchy-tesela/tags)
+[![Omarchy plugin](https://badgen.net/badge/Omarchy/plugin/orange)](https://omarchy.org)
+[![Built with QML](https://badgen.net/badge/built%20with/QML/green)](https://doc.qt.io/qt-6/qtqml-index.html)
+
+Manage window layouts, move focus, and start a 25-minute Zen session from the [Omarchy](https://omarchy.org) bar.
+
+<img src="screenshot.png" alt="Tesela window controls with tiling selected, mouse focus off, and inactive windows dimmed by 15%" width="405">
+
+## Install
+
+```bash
+omarchy plugin add https://github.com/jonaprieto/omarchy-tesela.git --enable
+```
+
+Zen sessions require [Omarchy Timer](https://github.com/jonaprieto/omarchy-timer) with the 0.3 runtime format. Window controls work independently.
 
 ## Install from a checkout
 
