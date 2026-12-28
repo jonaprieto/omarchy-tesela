@@ -18,5 +18,7 @@
   "quiet": "Silence notifications",
   "hint": "Zen ends when Timer pauses or stops",
   "hover": "Focus follows mouse",
-  "completed": "Zen sessions completed · %1"
+  "completed": "Zen sessions completed · %1",
+  "blank": "Turn off display and keyboard lights",
+  "wake": "Press a key or move the mouse to wake"
 }

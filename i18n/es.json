@@ -18,5 +18,7 @@
   "quiet": "Silenciar notificaciones",
   "hint": "Zen termina al pausar o detener el temporizador",
   "hover": "El foco sigue al puntero",
-  "completed": "Sesiones Zen completadas · %1"
+  "completed": "Sesiones Zen completadas · %1",
+  "blank": "Apagar pantalla y luz del teclado",
+  "wake": "Pulsa una tecla o mueve el mouse para volver"
 }

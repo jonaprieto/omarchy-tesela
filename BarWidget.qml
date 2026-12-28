@@ -137,6 +137,15 @@ BarWidget {
       id: body
       width: parent.width
       spacing: Style.space(8)
+      Key {
+        width: parent.width
+        text: strings.t("blank")
+        tooltipText: strings.t("wake")
+        onClicked: {
+          root.close()
+          root.bar.run("python3 ~/.config/omarchy/plugins/jonaprieto.tesela/blank.py")
+        }
+      }
       Text {
         textFormat: Text.PlainText
         text: strings.t("workspace")

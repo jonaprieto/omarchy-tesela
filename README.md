@@ -23,11 +23,17 @@ Run these commands from the repository root.
 ```sh
 dest="$HOME/.config/omarchy/plugins/jonaprieto.tesela"
 mkdir -p "$dest"
-cp -r BarWidget.qml focus.py manifest.json i18n "$dest/"
+cp -r BarWidget.qml blank.py focus.py manifest.json i18n "$dest/"
 omarchy plugin validate "$dest"
 omarchy-shell shell reloadPlugins
 omarchy bar put jonaprieto.tesela --section right
 ```
+
+## Display and keyboard lights
+
+Choose **Turn off display and keyboard lights** at the top of Tesela to turn off all displays while applications keep running. This action does not lock the session or change idle policies. Wake with a key or mouse movement when Hyprland's `misc:key_press_enables_dpms` and `misc:mouse_move_enables_dpms` are enabled.
+
+Tesela also turns off MSI MysticLight keyboard lighting on USB device `1462:1563` if your account can access its hidraw device. On wake it reloads the saved hardware profile, so unsaved lighting changes can be lost. Without access or on other hardware, only the displays turn off.
 
 ## Focus
 
