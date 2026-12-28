@@ -1,0 +1,21 @@
+{
+  "title": "Tesela · Control de ventanas",
+  "workspace": "Diseño del espacio de trabajo",
+  "dwindle": "Mosaico",
+  "floating": "Flotante",
+  "scrolling": "Desplazable",
+  "focus": "Enfocar",
+  "swap": "Intercambiar",
+  "resize": "Tamaño",
+  "toggle": "Alternar flotante / mosaico",
+  "width": "Ancho",
+  "height": "Alto",
+  "dim": "Atenuar",
+  "off": "No",
+  "zen": "Zen · 25 min",
+  "end": "Salir de Zen",
+  "cycle": "Cambiar diseño",
+  "quiet": "Silenciar notificaciones",
+  "hint": "Zen termina al pausar o detener el temporizador",
+  "hover": "El foco sigue al puntero"
+}

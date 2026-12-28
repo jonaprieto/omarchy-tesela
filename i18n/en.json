@@ -1,0 +1,21 @@
+{
+  "title": "Tesela · Window controls",
+  "workspace": "Workspace layout",
+  "dwindle": "Tiling",
+  "floating": "Floating",
+  "scrolling": "Scrolling",
+  "focus": "Focus",
+  "swap": "Swap",
+  "resize": "Resize",
+  "toggle": "Toggle float / tile",
+  "width": "Width",
+  "height": "Height",
+  "dim": "Dim inactive",
+  "off": "Off",
+  "zen": "Zen · 25 min",
+  "end": "End Zen",
+  "cycle": "Cycle layout",
+  "quiet": "Silence notifications",
+  "hint": "Zen ends when Timer pauses or stops",
+  "hover": "Focus follows mouse"
+}

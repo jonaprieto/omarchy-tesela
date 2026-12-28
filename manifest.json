@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "jonaprieto.tesela",
+  "name": "Tesela",
+  "version": "1.2.0",
+  "author": "jonaprieto",
+  "description": "Manage workspace layouts and focused windows",
+  "kinds": [
+    "bar-widget"
+  ],
+  "entryPoints": {
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Tesela",
+    "description": "Manage workspace layouts and focused windows",
+    "category": "Tools",
+    "allowMultiple": false,
+    "defaultSection": "right"
+  }
+}
