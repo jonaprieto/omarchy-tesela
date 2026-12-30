@@ -15,7 +15,7 @@ Manage window layouts, move focus, and start a 25-minute Zen session from the [O
 omarchy plugin add https://github.com/jonaprieto/omarchy-tesela.git --enable
 ```
 
-Zen sessions require [Omarchy Timer](https://github.com/jonaprieto/omarchy-timer) with the 0.3 runtime format. Window controls work independently.
+Tesela uses Python 3, which comes with Omarchy. Zen sessions require [Omarchy Timer](https://github.com/jonaprieto/omarchy-timer) with the 0.3 runtime format. Window controls work independently.
 
 ## Install from a checkout
 
