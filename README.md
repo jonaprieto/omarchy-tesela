@@ -3,10 +3,11 @@
 [![Version](https://badgen.net/github/tag/jonaprieto/omarchy-tesela?label=version)](https://github.com/jonaprieto/omarchy-tesela/tags)
 [![Omarchy plugin](https://badgen.net/badge/Omarchy/plugin/orange)](https://omarchy.org)
 [![Built with QML](https://badgen.net/badge/built%20with/QML/green)](https://doc.qt.io/qt-6/qtqml-index.html)
+[![License: MIT](https://badgen.net/badge/license/MIT/blue)](LICENSE)
 
 Manage window layouts, move focus, and start a 25-minute Zen session from the [Omarchy](https://omarchy.org) bar.
 
-<img src="screenshot.png" alt="Tesela window controls with tiling selected, mouse focus off, and inactive windows dimmed by 15%" width="405">
+<img src="preview.png" alt="Tesela window controls with tiling selected, mouse focus off, and inactive windows dimmed by 15%" width="405">
 
 ## Install
 
@@ -55,6 +56,15 @@ Open Tesela and toggle **Focus follows mouse**. Until you choose a setting, Tese
 
 For optional directional focus with Super + Shift + H/J/K/L (left/down/up/right), check `hyprctl binds` for conflicts, then copy the four lines from `bindings.lua` into `~/.config/hypr/bindings.lua` once. Run `hyprctl reload` and check `hyprctl configerrors`. These bindings remain available without the widget.
 
+## Remove
+
+```bash
+omarchy plugin remove jonaprieto.tesela
+hyprctl reload
+```
+
+The reload restores your own mouse focus settings. If you copied the lines from `bindings.lua`, delete them from `~/.config/hypr/bindings.lua`. Your preferences and Zen total stay in `~/.config/omarchy/tesela-hover` and `~/.config/omarchy/tesela-zen.json` until you delete them.
+
 ## Tests
 
 Run `python3 -B -m unittest` in a desktop session or set XDG_RUNTIME_DIR to a temporary directory for the test process.
@@ -62,3 +72,7 @@ Run `python3 -B -m unittest` in a desktop session or set XDG_RUNTIME_DIR to a te
 ## Zen
 
 The Zen total counts full sessions since tracking was installed. Pausing, stopping early or replacing the timer ends the session without credit. The total and last completed deadline are saved locally in `~/.config/omarchy/tesela-zen.json`.
+
+## License
+
+[MIT](LICENSE), the same as Omarchy.
