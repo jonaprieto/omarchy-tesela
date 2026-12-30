@@ -7,7 +7,7 @@
 
 Manage window layouts, move focus, and start a 25-minute Zen session from the [Omarchy](https://omarchy.org) bar.
 
-<img src="preview.png" alt="Tesela window controls with tiling selected, mouse focus off, and inactive windows dimmed by 15%" width="405">
+<img src="preview.png" alt="The Tesela card open over a browser window, with tiling selected and inactive windows dimmed by 15%" width="800">
 
 ## Install
 
